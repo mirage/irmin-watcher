@@ -6,27 +6,12 @@
 
 (** Irmin watchers.
 
-    {e %%VERSION%% — {{:%%PKG_HOMEPAGE%%} homepage}} *)
+    This is {!Irmin_watcher_lwt}, from the [irmin-watcher-lwt] package, under
+    its former name. *)
 
-val v : Core.t
-(** [v id p f] is the listen hook calling [f] everytime a sub-path of [p] is
-    modified. Return a function to call to remove the hook. Default to polling
-    if no better solution is available. FSevents and Inotify backends are
-    available. *)
-
-val mode : [ `FSEvents | `Inotify | `Polling ]
-
-type stats = { watchdogs : int; dispatches : int }
-
-val hook : Core.hook
-(** [hook t] is an {!Irmin.Watcher} compatible representation of {!v}. *)
-
-val stats : unit -> stats
-(** [stats ()] is a snapshot of [v]'s stats. *)
-
-val set_polling_time : float -> unit
-(** [set_polling_time f] set the polling interval to [f]. Only valid when
-    [mode = `Polling]. *)
+include module type of struct
+  include Irmin_watcher_lwt
+end
 
 (*---------------------------------------------------------------------------
    Copyright (c) 2016 Thomas Gazagnaire

@@ -37,7 +37,7 @@ let poll ~mkdir:m i () =
   if m then mkdir tmpdir;
   let events = ref [] in
   let cond = Lwt_condition.create () in
-  Irmin_watcher.hook 0 tmpdir (fun e ->
+  Irmin_watcher_lwt.hook 0 tmpdir (fun e ->
       events := e :: !events;
       Lwt_condition.broadcast cond ();
       Lwt.return_unit)
@@ -102,7 +102,7 @@ let random_polls n () =
     | i -> poll ~mkdir:false i () >>= fun () -> aux (i - 1)
   in
   prepare_fs n;
-  match Irmin_watcher.mode with `Polling -> aux 10 | _ -> aux 100
+  match Irmin_watcher_lwt.mode with `Polling -> aux 10 | _ -> aux 100
 
 let polling_tests =
   [
@@ -113,7 +113,7 @@ let polling_tests =
   ]
 
 let mode =
-  match Irmin_watcher.mode with
+  match Irmin_watcher_lwt.mode with
   | `FSEvents -> "fsevents"
   | `Inotify -> "inotify"
   | `Polling -> "polling"
@@ -147,5 +147,5 @@ let reporter () =
 let () =
   Logs.set_level (Some Logs.Debug);
   Logs.set_reporter (reporter ());
-  Irmin_watcher.set_polling_time 0.1;
+  Irmin_watcher_lwt.set_polling_time 0.1;
   Alcotest.run "irmin-watch" tests
