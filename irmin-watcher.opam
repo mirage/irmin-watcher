@@ -14,7 +14,7 @@ doc: "https://mirage.github.io/irmin-watcher/"
 bug-reports: "https://github.com/mirage/irmin-watcher/issues"
 depends: [
   "dune" {>= "2.8"}
-  "ocaml" {>= "4.02.0"}
+  "ocaml" {>= "4.08"}
   "irmin-watcher-lwt" {= version}
   "odoc" {with-doc}
 ]

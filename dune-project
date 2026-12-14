@@ -41,7 +41,7 @@ its former name. Depend on irmin-watcher-lwt and use Irmin_watcher_lwt
 instead.
 ")
  (depends
-   (ocaml (>= "4.02.0"))
+   (ocaml (>= "4.08"))
    (irmin-watcher-lwt (= :version))
  )
 )

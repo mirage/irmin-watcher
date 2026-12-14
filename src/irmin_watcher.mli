@@ -7,7 +7,12 @@
 (** Irmin watchers.
 
     This is {!Irmin_watcher_lwt}, from the [irmin-watcher-lwt] package, under
-    its former name. *)
+    its former name. The next major version of irmin-watcher uses Eio instead
+    of Lwt: depend on irmin-watcher-lwt and use {!Irmin_watcher_lwt} instead. *)
+
+[@@@ocaml.deprecated
+  "Use Irmin_watcher_lwt, from the irmin-watcher-lwt package. The next major \
+   version of irmin-watcher uses Eio."]
 
 include module type of struct
   include Irmin_watcher_lwt

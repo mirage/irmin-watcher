@@ -1,0 +1,7 @@
+(test
+ (name test)
+ (package irmin-watcher)
+ (libraries irmin-watcher irmin-watcher-lwt)
+ ;; This test checks the deprecated module.
+ (flags
+  (:standard -alert -deprecated)))
