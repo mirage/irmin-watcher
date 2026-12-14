@@ -4,6 +4,9 @@
    %%NAME%% %%VERSION%%
   ---------------------------------------------------------------------------*)
 
+type t = Core.t
+type hook = Core.hook
+
 let v = Lazy.force Backend.v
 
 let mode = (Backend.mode :> [ `FSEvents | `Inotify | `Polling ])

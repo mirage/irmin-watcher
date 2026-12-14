@@ -8,18 +8,27 @@
 
     {e %%VERSION%% — {{:%%PKG_HOMEPAGE%%} homepage}} *)
 
-val v : Core.t
-(** [v id p f] is the listen hook calling [f] everytime a sub-path of [p] is
-    modified. Return a function to call to remove the hook. Default to polling
-    if no better solution is available. FSevents and Inotify backends are
-    available. *)
+type t
+(** The type for listeners. *)
+
+type hook =
+  int -> string -> (string -> unit Lwt.t) -> (unit -> unit Lwt.t) Lwt.t
+(** The type for Irmin watch hooks. [hook id dir f] calls [f file] every time
+    a file changes under the directory [dir], where [file] is the path of that
+    file relative to [dir]. With Inotify, only the files directly in [dir] are
+    reported. It returns a function that removes the hook. [id] identifies the
+    hook among those of [dir]. *)
+
+val v : t
+(** [v] is the listener of {!val-hook}. It uses FSevents on macOS and Inotify on
+    Linux, and polls the directory otherwise. *)
 
 val mode : [ `FSEvents | `Inotify | `Polling ]
 
 type stats = { watchdogs : int; dispatches : int }
 
-val hook : Core.hook
-(** [hook t] is an {!Irmin.Watcher} compatible representation of {!v}. *)
+val hook : hook
+(** [hook] is the Irmin watch hook of {!v}. *)
 
 val stats : unit -> stats
 (** [stats ()] is a snapshot of [v]'s stats. *)
