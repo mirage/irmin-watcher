@@ -2,12 +2,9 @@
 opam-version: "2.0"
 synopsis: "Portable Irmin watch backends using FSevents or Inotify"
 description: """
-irmin-watcher implements [Irmin's watch hooks][watch] for various OS,
-using FSevents in macOS and Inotify on Linux.
-
-irmin-watcher is distributed under the ISC license.
-
-[watch]: http://mirage.github.io/irmin/irmin/Irmin/Private/Watch/index.html#type-hook
+This version of irmin-watcher is the irmin-watcher-lwt package under
+its former name. Depend on irmin-watcher-lwt and use Irmin_watcher_lwt
+instead.
 """
 maintainer: ["Thomas Gazagnaire"]
 authors: ["Thomas Gazagnaire"]
@@ -17,16 +14,8 @@ doc: "https://mirage.github.io/irmin-watcher/"
 bug-reports: "https://github.com/mirage/irmin-watcher/issues"
 depends: [
   "dune" {>= "2.8"}
-  "ocaml" {>= "4.02.0"}
-  "alcotest" {with-test}
-  "mtime" {with-test & >= "2.0.0"}
-  "inotify" {os = "linux"}
-  "cf-lwt" {>= "0.4"}
-  "lwt"
-  "logs"
-  "fmt"
-  "astring"
-  "fsevents-lwt"
+  "ocaml" {>= "4.08"}
+  "irmin-watcher-lwt" {= version}
   "odoc" {with-doc}
 ]
 build: [

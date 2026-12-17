@@ -10,12 +10,12 @@
 (documentation "https://mirage.github.io/irmin-watcher/")
 
 (package
- (name irmin-watcher)
- (synopsis "Portable Irmin watch backends using FSevents or Inotify")
- (description "irmin-watcher implements [Irmin's watch hooks][watch] for various OS,
-using FSevents in macOS and Inotify on Linux.
+ (name irmin-watcher-lwt)
+ (synopsis "Portable Irmin watch backends using FSevents or Inotify, for Lwt")
+ (description "irmin-watcher-lwt implements [Irmin's watch hooks][watch] for various OS,
+using FSevents in macOS and Inotify on Linux, with Lwt.
 
-irmin-watcher is distributed under the ISC license.
+irmin-watcher-lwt is distributed under the ISC license.
 
 [watch]: http://mirage.github.io/irmin/irmin/Irmin/Private/Watch/index.html#type-hook
 ")
@@ -30,5 +30,18 @@ irmin-watcher is distributed under the ISC license.
    fmt
    astring
    fsevents-lwt
+ )
+)
+
+(package
+ (name irmin-watcher)
+ (synopsis "Portable Irmin watch backends using FSevents or Inotify")
+ (description "This version of irmin-watcher is the irmin-watcher-lwt package under
+its former name. Depend on irmin-watcher-lwt and use Irmin_watcher_lwt
+instead.
+")
+ (depends
+   (ocaml (>= "4.08"))
+   (irmin-watcher-lwt (= :version))
  )
 )

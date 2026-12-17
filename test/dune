@@ -1,9 +1,7 @@
-(executable
+(test
  (name test)
- (libraries alcotest logs.fmt irmin-watcher mtime mtime.clock.os))
-
-(rule
- (alias runtest)
- (deps test.exe)
- (action
-  (run ./test.exe -q --color=always)))
+ (package irmin-watcher)
+ (libraries irmin-watcher irmin-watcher-lwt)
+ ;; This test checks the deprecated module.
+ (flags
+  (:standard -alert -deprecated)))

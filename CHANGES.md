@@ -1,3 +1,18 @@
+### 0.5.2 (unreleased)
+
+This release prepares the move of irmin-watcher to Eio, in the next major
+version. It does not change the API.
+
+- Add the `irmin-watcher-lwt` package, with the `Irmin_watcher_lwt` module
+  (@balat). It is the current Lwt API, which it will keep when
+  irmin-watcher moves to Eio.
+- Deprecate the `Irmin_watcher` module of `irmin-watcher`, which is now
+  `Irmin_watcher_lwt` under its former name (@balat).
+  To migrate, depend on `irmin-watcher-lwt` instead of `irmin-watcher`, and
+  replace `Irmin_watcher` with `Irmin_watcher_lwt`.
+- Document the types of `v` and `hook`, which were in a hidden module (#42,
+  @balat).
+
 ### 0.5.1 (2026-04-24)
 
 - Use `_WIN32` and `MAX_PATH` on Windows to support MSVC (#34, @jonahbeckford)

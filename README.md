@@ -7,16 +7,21 @@ using FSevents in OSX and Inotify on Linux.
 
 irmin-watcher is distributed under the ISC license.
 
+The `irmin-watcher-lwt` package provides the `Irmin_watcher_lwt` module.
+The `Irmin_watcher` module of `irmin-watcher` is the same module under its
+former name, and is deprecated: the next major version of irmin-watcher
+uses Eio. Lwt users should depend on `irmin-watcher-lwt` instead.
+
 [watch]: https://mirage.github.io/irmin/irmin/Irmin/Private/Watch/index.html
 
 ## Installation
 
-irmin-watcher can be installed with `opam`:
+The Lwt version of irmin-watcher can be installed with `opam`:
 
-    opam install irmin-watcher
+    opam install irmin-watcher-lwt
 
-If you don't use `opam` consult the [`opam`](irmin-watcher.opam) file for build
-instructions.
+If you don't use `opam` consult the [`opam`](irmin-watcher-lwt.opam) file
+for build instructions.
 
 ## Documentation
 

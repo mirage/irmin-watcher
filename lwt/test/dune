@@ -1,0 +1,10 @@
+(executable
+ (name test)
+ (libraries alcotest logs.fmt irmin-watcher-lwt mtime mtime.clock.os))
+
+(rule
+ (alias runtest)
+ (package irmin-watcher-lwt)
+ (deps test.exe)
+ (action
+  (run ./test.exe -q --color=always)))
